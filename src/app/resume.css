@@ -1,0 +1,66 @@
+:root {
+  --paper: #f8f8f3;
+  --ink: #202a25;
+  --forest: #245640;
+  --muted: #526058;
+  --rule: #cdd2c9;
+}
+body { background: var(--paper); color: var(--ink); font-family: Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif; }
+.cv-width { width: min(100% - 48px, 990px); margin-inline: auto; }
+.cv-bar { border-bottom: 1px solid var(--rule); background: var(--paper); }
+.cv-nav, .cv-nav div, .cv-brand, .cv-links, .cv-links a, .cv-footer { display: flex; align-items: center; }
+.cv-nav, .cv-footer { justify-content: space-between; }
+.cv-nav { min-height: 70px; font-size: 14px; }
+.cv-nav div, .cv-links { gap: 26px; }
+.cv-brand { font-weight: 650; gap: 10px; }
+.cv-brand span { border-radius: 6px; background: var(--forest); color: white; padding: 3px 7px 5px; font: bold 20px Georgia, serif; }
+.cv-nav a:hover, .cv-footer a:hover, .cv-links a:hover, .cv-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cv-main a:focus-visible, .cv-nav a:focus-visible, .cv-footer a:focus-visible { outline: 3px solid var(--forest); outline-offset: 4px; }
+.cv-hero { display: grid; grid-template-columns: minmax(0,1fr) 200px; gap: 52px; align-items: center; padding: 72px 0 58px; }
+.cv-status, .cv-date, .cv-hero figcaption { font: 13px/1.5 ui-monospace, monospace; color: var(--muted); }
+.cv-status { color: var(--forest); display: flex; gap: 9px; align-items: center; }
+.cv-status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #51845f; }
+.cv-hero h1 { font: normal clamp(48px,7vw,86px)/1.1 Georgia, serif; letter-spacing: -.055em; margin: 12px 0; }
+.cv-role { font-size: clamp(17px,2vw,22px); font-weight: 600; }
+.cv-role span { color: var(--muted); font-weight: 400; }
+.cv-intro { max-width: 58ch; line-height: 1.65; color: var(--muted); margin-top: 16px; }
+.cv-hero img { border-radius: 3px; width: 100%; filter: saturate(.7); }
+.cv-hero figcaption { margin-top: 8px; }
+.cv-links { margin-top: 24px; font-size: 14px; }
+.cv-links a { gap: 8px; font-weight: 600; }
+.cv-email { background: var(--forest); padding: 11px 16px; color: white; border-radius: 5px; }
+.cv-section { border-top: 1px solid var(--rule); padding: 34px 0 40px; display: grid; grid-template-columns: 27% 1fr; gap: 20px; }
+.cv-section h2 { font: 30px/1.15 Georgia, serif; letter-spacing: -.035em; }
+.cv-section h3 { font-size: 21px; font-weight: 650; line-height: 1.3; }
+.cv-section p:not(.cv-date), .cv-tools dd { color: var(--muted); line-height: 1.65; margin-top: 7px; }
+.cv-date { margin-bottom: 7px; }
+.cv-section .cv-position { color: var(--forest); font-weight: 600; font-size: 15px; }
+.cv-job + .cv-job { border-top: 1px solid var(--rule); padding-top: 23px; margin-top: 23px; }
+.cv-more { display: inline-block; margin-top: 20px; color: var(--forest); text-decoration: underline; text-underline-offset: 4px; }
+.cv-tools dt { font-weight: 650; }
+.cv-tools dd + dt, .cv-school, .cv-language { padding-top: 17px; }
+.cv-footer { min-height: 78px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; }
+@media (max-width: 680px) {
+  .cv-width { width: calc(100% - 36px); }
+  .cv-nav div { gap: 12px; }
+  .cv-brand { font-size: 0; }
+  .cv-hero { position: relative; display: block; padding: 32px 0; }
+  .cv-hero figure { float: right; position: absolute; top: 30px; right: 0; width: 72px; }
+  .cv-hero figcaption { font-size: 10px; }
+  .cv-hero h1 { padding-right: 82px; font-size: clamp(40px,9vw,58px); }
+  .cv-role { margin-top: 22px; }
+  .cv-section { grid-template-columns: 1fr; gap: 22px; padding: 26px 0; }
+}
+@media print {
+  .cv-bar, .cv-footer, .cv-more { display: none; }
+  .cv-width { width: 100%; }
+  .cv-hero, .cv-section { padding-block: 12px; }
+  .cv-job { break-inside: avoid; }
+}
+.cv-project-heading { padding: 48px 0 32px; }
+.cv-project-heading h1 { font: 54px/1.1 Georgia, serif; letter-spacing: -.045em; }
+.cv-demo { margin-top: 18px; }
+.cv-demo summary { color: var(--forest); cursor: pointer; font-weight: 600; }
+.cv-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+.cv-pair img { width: 100%; height: auto; }
+.cv-pair figcaption { font-size: 13px; margin-top: 6px; color: var(--muted); }

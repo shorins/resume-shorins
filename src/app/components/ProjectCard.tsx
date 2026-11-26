@@ -30,13 +30,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           className="transition-transform duration-300 hover:scale-105"
         />
       </div>
-      <h3 className="text-2xl font-bold text-gray-900 mb-2">{project.title}</h3>
-      <p className="text-gray-700 mb-4 flex-grow">{project.description}</p>
+      <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{project.title}</h3>
+      <p className="text-gray-700 dark:text-slate-300 mb-4 flex-grow">{project.description}</p>
       <div className="flex flex-wrap gap-2 mb-4">
         {project.technologies.map((tech) => (
           <span
             key={tech}
-            className="px-3 py-1 bg-sky-100 text-sky-800 rounded-full text-xs font-medium"
+            className="px-3 py-1 bg-sky-100 dark:bg-sky-500/10 text-sky-800 dark:text-sky-400 rounded-full text-xs font-medium"
           >
             {tech}
           </span>
@@ -59,7 +59,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             href={project.githubLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300 transition duration-300 shadow-sm hover:shadow-md"
+            className="flex-1 bg-gray-200 dark:bg-slate-800 text-gray-800 dark:text-slate-200 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300 dark:hover:bg-slate-700 transition duration-300 shadow-sm hover:shadow-md"
           >
             <Github className="w-4 h-4" />
             <span>Код</span>

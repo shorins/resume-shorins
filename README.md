@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Резюме и портфолио Сергея Шорина
 
-## Getting Started
+На главной странице собраны опыт, навыки, образование и контакты. Страница `/portfolio` подробнее раскрывает проекты. [Открыть сайт](https://resume-shorins.vercel.app)
 
-First, run the development server:
+## Локальный запуск
+
+Из корня проекта выполните команды с Node.js и npm. Версии пакетов зафиксированы в `package-lock.json`. Для страниц резюме и портфолио отдельные ключи и база данных не требуются.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Откройте [localhost:3000](http://localhost:3000). Сервер разработки использует Turbopack и обновляет страницу при сохранении файлов.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Команда | Что делает |
+| --- | --- |
+| `npm run lint` | Проверяет код по правилам ESLint для Next.js и TypeScript |
+| `npm run build` | Собирает production-версию в `.next/` |
+| `npm start` | Запускает результат последней успешной сборки |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Устройство проекта
 
-## Learn More
+Сайт написан на TypeScript и React 19 с Next.js 15.3.3. Маршруты задаются каталогами App Router в `src/app`. Tailwind CSS 3 отвечает за оформление, Framer Motion — за анимацию. Для графиков используются Chart.js и react-chartjs-2, для чтения таблицы оценок — xlsx.
 
-To learn more about Next.js, take a look at the following resources:
+| Что изменить | Где искать |
+| --- | --- |
+| Опыт работы | `src/app/data/career.ts` |
+| Навыки, образование, контакты | `src/app/page.tsx` |
+| Описания проектов и примеры сегментации | `src/app/portfolio/page.tsx`, `src/app/data/portfolioData.ts` |
+| Состав и порядок секций | `src/app/page.tsx`, `src/app/portfolio/page.tsx` |
+| Шапку, подвал, карточки и модальные окна | `src/app/components/` |
+| Общую разметку, метаданные и стили | `src/app/layout.tsx`, `src/app/resume.css`, `src/app/globals.css`, `tailwind.config.ts` |
+| Дипломы, изображения и таблицу оценок | `public/`, включая `public/univer.xlsx` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Например, чтобы добавить опыт работы, отредактируйте запись в `src/app/data/career.ts` и проверьте секцию опыта на главной. Для замены диплома сохраните файл в `public/` и проверьте путь в компоненте или данных. При сборке версии из GitHub модуль `next/font/google` загружает шрифт Inter, поэтому нужен доступ к Google Fonts.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Как изменение попадает на Vercel
 
-## Deploy on Vercel
+История GitHub показывает серию production-деплоев от `vercel[bot]` для коммитов в `main`. Сборку и публикацию обслуживает Vercel. В репозитории нет workflow GitHub Actions, отдельной команды `npm test` или файла `vercel.json`. Команда сборки проекта — `npm run build`. Фактические переопределения команды и версии Node.js можно посмотреть в настройках проекта Vercel.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Создайте ветку, внесите изменения и запустите линтер и сборку.
+2. Отправьте ветку на GitHub и откройте PR с заголовком и описанием на русском. При стандартных настройках Git-интеграции Vercel добавит ссылку Preview для проверки изменений.
+3. После слияния в production-ветку Vercel собирает коммит и при успехе обновляет production-домен. Сверяйте SHA и статус в GitHub Deployments. Подробный лог сборки доступен в Vercel → Deployments.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[История деплоев проекта](https://github.com/shorins/resume-shorins/deployments) · [Документация Vercel по Git-интеграции](https://vercel.com/docs/git)
+
+## Состояние на 26 ноября 2026 года
+
+Локальный HEAD, ветка main на GitHub и последняя успешная запись Production в GitHub Deployments указывают на коммит [53b566e от 10 сентября 2025 года](https://github.com/shorins/resume-shorins/commit/53b566e45005347cf6b4a0b584bc49ed8110df03).
+
+В рабочей папке при проверке были незакоммиченные страницы `/personal/music`, `/personal/books`, `/personal/blog`, аудиофайлы в `public/music-test/` и изменения главной страницы. Они отсутствуют в указанном коммите. Локальный обработчик `GET /api/telegram` читает публичную страницу канала, возвращает до шести последних постов и кэширует результат на 15 минут. При ошибке он отдаёт демонстрационные записи.

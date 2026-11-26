@@ -1,58 +1,35 @@
-"use client";
+import Image from 'next/image';
+import type { Metadata } from 'next';
+import { portfolioData } from '../data/portfolioData';
 
-import React, { useState } from 'react';
-import FeaturedProjectSection from '@/app/components/FeaturedProjectSection';
-import OtherProjectsSection from '@/app/components/OtherProjectsSection';
+export const metadata: Metadata = { title: 'Проекты' };
 
-const PortfolioPage = () => {
-  const [activeFilter, setActiveFilter] = useState('Все проекты');
-
-  const filters = [
-    'Все проекты',
-    'Computer Vision',
-    'NLP',
-    'Backend',
-    'Визуализация данных',
-  ];
-
+export default function PortfolioPage() {
+  const oil = portfolioData.featuredProject;
   return (
-    <div className="min-h-screen bg-gray-100 py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Заголовок и Подзаголовок */}
-        <h1 className="text-5xl font-extrabold text-gray-900 text-center mb-4">
-          Моя цифровая лаборатория
-        </h1>
-        <p className="text-xl text-gray-600 text-center max-w-3xl mx-auto mb-12">
-          Здесь я экспериментирую с технологиями, превращая идеи в работающие прототипы. Большинство проектов можно попробовать в действии.
-        </p>
-
-        {/* Панель фильтров */}
-        <div className="flex flex-wrap justify-center gap-3 mb-16">
-          {filters.map((filter) => (
-            <button
-              key={filter}
-              onClick={() => setActiveFilter(filter)}
-              className={`
-                px-5 py-2 rounded-full text-lg font-medium transition-all duration-300
-                ${activeFilter === filter
-                  ? 'bg-sky-500 text-white shadow-lg'
-                  : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-100 hover:border-sky-500 hover:text-sky-600'
-                }
-              `}
-            >
-              {filter}
-            </button>
-          ))}
+    <main className="cv-width cv-main">
+      <header className="cv-project-heading"><h1>Проекты</h1></header>
+      <section className="cv-section">
+        <h2>Computer Vision</h2>
+        <div><h3>Сегментация нефтяных разливов</h3>
+          <p>Командный проект МАИ. Обучали YOLOv11 выделять пятна нефти на аэрофотоснимках. Для запуска модели я разработал микросервис на FastAPI.</p>
+          <details className="cv-demo" id="oil-spill-demo"><summary>Посмотреть примеры сегментации</summary>
+            {oil.demo.images.map((item, index) => <div className="cv-pair" key={item.src}>
+              {[item.src, item.maskSrc].map((src, i) => <figure key={src}>
+                <Image src={src} alt={`${i ? 'Маска нефтяного пятна' : 'Исходный снимок'}, пример ${index + 1}`} width={500} height={360} sizes="(max-width: 680px) 45vw, 340px" />
+                <figcaption>{i ? 'Результат модели' : 'Исходный снимок'}</figcaption>
+              </figure>)}
+            </div>)}
+          </details>
+          <a className="cv-more" href={oil.githubLink}>Репозиторий на GitHub ↗</a>
         </div>
-
-        {/* Главный экспонат */}
-        <FeaturedProjectSection />
-
-        {/* Другие проекты */}
-        <OtherProjectsSection activeFilter={activeFilter} />
-      </div>
-    </div>
+      </section>
+      <section className="cv-section"><h2>Backend</h2><div><h3>Обработка данных для Hyperion</h3>
+        <p>Для аналитической CDP спроектировал два модуля — импорт и первичную обработку данных. Файлы хранятся в MinIO, связанные записи — в PostgreSQL. Фоновые задачи Celery рассчитывают признаки для сегментации пользователей.</p>
+      </div></section>
+      <section className="cv-section"><h2>AI-продукты</h2><div><h3>Telegram-бот для обучения сотрудников</h3>
+        <p>Бот помогает новым сотрудникам ресторанов пройти адаптацию. Я разрабатывал backend на Aiogram и сценарии общения с AI.</p>
+      </div></section>
+    </main>
   );
-};
-
-export default PortfolioPage;
+}

@@ -30,21 +30,21 @@ const FeaturedProjectSection = () => {
   };
 
   return (
-    <section className="bg-white py-16 md:py-24 rounded-xl">
+    <section className="bg-white dark:bg-slate-900/60 dark:backdrop-blur-xl dark:border dark:border-white/5 py-16 md:py-24 rounded-xl transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row gap-12 items-center">
         {/* Левая часть: Описание проекта */}
         <div className="lg:w-2/5 w-full text-center lg:text-left">
-          <h2 className="text-4xl font-extrabold text-gray-900 mb-4">
+          <h2 className="text-4xl font-extrabold text-gray-900 dark:text-white mb-4">
             {featuredProject.title}
           </h2>
-          <p className="text-lg text-gray-700 mb-6">
+          <p className="text-lg text-gray-700 dark:text-slate-300 mb-6">
             {featuredProject.description}
           </p>
           <div className="flex flex-wrap gap-3 mb-8 justify-center lg:justify-start">
             {featuredProject.technologies.map((tech) => (
               <span
                 key={tech}
-                className="px-3 py-1 bg-sky-100 text-sky-800 rounded-full text-sm font-medium"
+                className="px-3 py-1 bg-sky-100 dark:bg-sky-500/10 text-sky-800 dark:text-sky-400 rounded-full text-sm font-medium"
               >
                 {tech}
               </span>
@@ -61,7 +61,7 @@ const FeaturedProjectSection = () => {
               href={featuredProject.githubLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-gray-200 text-gray-800 font-semibold py-3 px-6 rounded-lg hover:bg-gray-300 transition duration-300 shadow-sm hover:shadow-md"
+              className="bg-gray-200 dark:bg-slate-800 text-gray-800 dark:text-slate-200 font-semibold py-3 px-6 rounded-lg hover:bg-gray-300 dark:hover:bg-slate-700 transition duration-300 shadow-sm hover:shadow-md"
             >
               Код на GitHub
             </GlowButton>
@@ -69,8 +69,8 @@ const FeaturedProjectSection = () => {
         </div>
 
         {/* Правая часть: Интерактивное демо */}
-        <div id="oil-spill-demo" className="lg:w-3/5 w-full bg-gray-50 p-6 rounded-xl shadow-xl">
-          <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">
+        <div id="oil-spill-demo" className="lg:w-3/5 w-full bg-gray-50 dark:bg-slate-950/40 p-6 rounded-xl shadow-xl dark:border dark:border-white/5 transition-colors duration-300">
+          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">
             {featuredProject.demo.title}
           </h3>
           {/* Галерея выбора */}
@@ -94,7 +94,7 @@ const FeaturedProjectSection = () => {
             ))}
           </div>
           {/* Основное окно */}
-          <div className="relative w-full aspect-video bg-gray-200 rounded-md overflow-hidden mb-6">
+          <div className="relative w-full aspect-video bg-gray-200 dark:bg-slate-800 rounded-md overflow-hidden mb-6">
             <Image src={activeImage.src} alt="Основное изображение" className="w-full h-full object-cover" fill />
             {isAnalyzing && <div className="scanner-line"></div>}
             {(isAnalyzing || analyzedImageSrcs.has(activeImage.src)) && (
@@ -116,7 +116,7 @@ const FeaturedProjectSection = () => {
               {isAnalyzing ? 'Анализ...' : 'Начать анализ'}
             </GlowButton>
           </div>
-          </div>
+        </div>
       </div>
     </section>
   );
