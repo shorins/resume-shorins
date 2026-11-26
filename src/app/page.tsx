@@ -21,11 +21,30 @@ export default function Home() {
       </header>
       <section id="experience" className="cv-section">
         <h2>Опыт работы</h2>
-        <div>{career.map(job => <article className="cv-job" key={job.company}>
-          <p className="cv-date">{job.period}</p>
-          <h3>{job.company}</h3><p className="cv-position">{job.role}</p>
-          <p>{job.detail}</p>
-        </article>)}<Link className="cv-more" href="/portfolio">Посмотреть проекты ↗</Link></div>
+        <div>
+          {career.map(job => {
+            const contributions = (
+              <ul className="cv-contributions">
+                {job.contributions.map(item => <li key={item}>{item}</li>)}
+              </ul>
+            );
+
+            return (
+              <article className="cv-job" key={job.company}>
+                <p className="cv-date">{job.period}</p>
+                <h3>{job.company}</h3>
+                <p className="cv-position">{job.role}</p>
+                {!job.highlight ? contributions : (
+                  <details className="cv-job-details">
+                    <summary>{job.highlight}<span className="sr-only"> — подробнее о вкладе в {job.company}</span></summary>
+                    {contributions}
+                  </details>
+                )}
+              </article>
+            );
+          })}
+          <Link className="cv-more" href="/portfolio">Посмотреть проекты ↗</Link>
+        </div>
       </section>
       <section className="cv-section"><h2>Инструменты</h2><dl className="cv-tools">
         <dt>Backend</dt><dd>Python, FastAPI, Aiogram, PostgreSQL, SQLAlchemy, Celery, Redis</dd>
